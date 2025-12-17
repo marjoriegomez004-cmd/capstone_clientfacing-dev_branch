@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Patient Profile — AFK Health Center</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  background-image: url("{{ url_for('static', filename='banner1.jpg') }}");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Dark overlay */
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+  z-index: 0;
+}
+
+.page-content {
+  position: relative;
+  z-index: 1;
+  padding: 60px 20px;
+}
+
+/* HEADER (BRAND + NAV)*/
+header {
+  background: rgba(36, 113, 186, 0.85);
+  backdrop-filter: blur(6px);
+  color: white;
+  padding: 18px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand img {
+  height: 42px;
+  width: auto;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+}
+
+.brand span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  padding-bottom: 3px;
+  transition: 0.25s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  border-bottom: 2px solid white;
+}
+
+/* MOBILE TWEAK */
+@media (max-width: 700px) {
+  .brand span {
+    font-size: 1.2rem;
+  }
+
+  .brand img {
+    height: 34px;
+  }
+
+  header {
+    padding: 15px 20px;
+  }
+}
+
+.profile-container {
+  max-width: 9000px;
+  margin: 60pxauto;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  text-align: center;
+  color: #0d6efd;
+  margin-bottom: 30px;
+}
+
+/* SECTIONS */
+.section {
+  margin-bottom: 30px;
+  padding: 25px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.9);
+}
+
+.section-title {
+  font-weight: 700;
+  color: #2072c8;
+  margin-bottom: 15px;
+  border-left: 5px solid #4cc9f0;
+  padding-left: 12px;
+}
+
+/* FORM GRID */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+
+/* BUTTONS*/
+button {
+  padding: 10px 18px;
+  background: #2072c8;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #1558a6;
+}
+
+/* VIEW ONLY SECTION*/
+.view-only {
+  background: rgba(220,220,220,0.8);
+  color: #333;
+}
+
+.view-only span {
+  display: block;
+  margin: 6px 0 12px;
+  font-size: 0.95rem;
+}
+
+/* FOOT BUTTONS */
+.bottom-buttons {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.bottom-buttons button {
+  margin: 0 6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .profile-container {
+    padding: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="page-overlay"></div>
+
+<header>
+    <div class="brand">
+        <img src="{{ url_for('static', filename='afk.png') }}" alt="AFK Logo">
+        <span>AFK Barangay Health Center</span>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li> 
+            <li><a href="program">Programs and Events</a></li>
+            <li><a href="schedule">Schedule</a></li>
+            <li><a href="register">Register</a></li>
+            <li><a href="/">Login</a></li>
+            <li><a href="about">About us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!--PAGE CONTENT  -->
+<div class="page-content">
+  <div class="profile-container">
+
+    <h2>Patient Personal Profile</h2>
+
+    <!-- EDITABLE SECTION -->
+    <div class="section">
+      <div class="section-title">Personal Information</div>
+
+      <div class="form-grid">
+        <div>
+          <label>Resident Number</label>
+          <input type="text" id="residentNumber">
+        </div>
+
+        <div>
+          <label>Full Name</label>
+          <input type="text" id="name">
+        </div>
+
+        <div>
+          <label>Contact Number</label>
+          <input type="text" id="contactNumber">
+        </div>
+
+        <div>
+          <label>Age</label>
+          <input type="number" id="age">
+        </div>
+
+        <div>
+          <label>Address</label>
+          <input type="text" id="address">
+        </div>
+
+        <div>
+          <label>Birthdate</label>
+          <input type="date" id="birthdate">
+        </div>
+
+        <div>
+          <label>Emergency Contact</label>
+          <input type="text" id="contactPerson">
+        </div>
+
+        <div>
+          <label>Approved Schedule</label>
+          <input type="text" id="approvedSchedule">
+        </div>
+
+        <div>
+          <label>Note</label>
+          <input type="text" id="note">
+        </div>
+      </div>
+
+      <br>
+      <button onclick="window.location.href='/schedule'">Request Schedule</button>
+    </div>
+
+    <!-- VIEW ONLY -->
+    <div class="section view-only">
+      <div class="section-title">Medical Records (View Only)</div>
+
+      <label>Recent Visit Date</label>
+      <span>—</span>
+
+      <label>Reason of Visit</label>
+      <span>—</span>
+
+      <label>Medical History</label>
+      <span>Conditions, allergies, medications, surgeries</span>
+
+      <label>Immunization Records</label>
+      <span>Vaccines received & upcoming schedules</span>
+
+      <label>Maternal / Child Health</label>
+      <span>Prenatal records, growth tracking, supplements</span>
+    </div>
+
+    <!-- ACTIONS -->
+<!-- Bottom Buttons -->
+<div class="bottom-buttons">
+    <button onclick="window.print()">Print</button>
+    <button onclick="goToProgram()">Close</button>
+</div>
+
+<script>
+  
+  function goToProgram() {
+      window.location.href = "{{ url_for('program') }}";
+  }
+</script>
+
+</div>
+
+<script>
+function closeProfile() {
+  document.querySelector(".profile-container").style.display = "none";
+}
+</script>
+
+<footer>
+    &copy; 2025 AFK Barangay Health Center. All rights reserved.
+</footer>
+
+</body>
+</html>

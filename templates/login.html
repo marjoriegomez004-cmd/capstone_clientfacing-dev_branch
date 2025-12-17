@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - AFK Barangay Health Center</title>
+
+    <style>
+        /* ===========================================================
+           🔵 PAGE BACKGROUND
+           → NOTE: Change background image to any of your choice
+        =========================================================== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", Arial, sans-serif;
+            background-image: url("{{ url_for('static', filename='banner1.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #1e293b;
+        }
+
+        /* Dark overlay above bg image */
+        .page-overlay {
+            position: fixed;
+            inset: 0;
+            backdrop-filter: blur(4px);
+            background: rgba(0, 0, 0, 0.40);
+            z-index: 0;
+        }
+
+        .page-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1.2s ease;
+        }
+
+        /* Fade-in effect for the whole page */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===========================================================
+           🔵 HEADER — STAYS THE SAME, CLEANER LOOK
+        =========================================================== */
+        header {
+            background: rgba(36, 113, 186, 0.85);
+            backdrop-filter: blur(6px);
+            color: white;
+            padding: 18px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        header div {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            padding-bottom: 3px;
+            transition: 0.25s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            border-bottom: 2px solid white;
+        }
+
+        /* BRAND (LOGO + NAME) */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand img {
+    height: 42px; /* sweet spot */
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+}
+
+.brand span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* MOBILE TWEAK */
+@media (max-width: 700px) {
+    .brand span {
+        font-size: 1.2rem;
+    }
+
+    .brand img {
+        height: 34px;
+    }
+}
+
+
+        /* ===========================================================
+           🔵 LOGIN FORM
+        =========================================================== */
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.6); /* Reduced opacity for transparency */
+            backdrop-filter: blur(10px);
+            padding: 45px;
+            border-radius: 18px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.15);
+            animation: fadeIn 1.4s ease;
+        }
+
+        h2 {
+            color: #0d6efd;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .login-container {
+            width: 380px;
+            max-width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            margin: 50px auto;
+        }
+
+        .login-container input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            align-items: center;
+        }
+
+        .btn {
+            width: 86%;
+            padding: 12px;
+            margin: 12px auto;
+            background-color: #1f6521;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-link {
+            width: 80%;
+            padding: 12px;
+            margin: 12px auto;
+            background-color: #1f6521;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover,
+        .btn-link:hover {
+            background-color: #0d3b1e;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: center;
+            margin: 10px 0 20px;
+            font-size: 14px;
+            color: #1b7140;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s ease;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+            color: #145c33;
+        }
+
+        /* Add logo styles */
+        .logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100px;
+            height: auto;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 500px) {
+            .login-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- BACKGROUND OVERLAY -->
+    <div class="page-overlay"></div>
+    <div class="page-content">
+
+   <header>
+    <div class="brand">
+        <img src="{{ url_for('static', filename='afk.png') }}" alt="AFK Logo">
+        <span>AFK Barangay Health Center</span>
+    </div>
+
+    <nav>
+        <ul>
+       <li><a href="#">Home</a></li> 
+            <li><a href="program">Programs and Events</a></li>
+            <li><a href="schedule">Schedule</a></li>
+            <li><a href="register">Register</a></li>
+            <li><a href="/" class="active">Login</a></li>
+            <li><a href="about">About us</a></li>
+        </ul>
+    </nav>
+</header>
+
+        <!-- LOGIN FORM SECTION -->
+
+            <div class="login-container">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <input type="text" placeholder="Email / Username" required />
+                    <input type="password" placeholder="Password" required />
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                    <button type="submit" class="btn">LOGIN</button>
+                    <a href="{{ url_for('register') }}" class="btn-link">Create Account</a>
+                </form>
+        </div>
+
+    </div> <!-- END PAGE CONTENT -->
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault(); // Prevent form from submitting
+
+            alert("You are now logged in!");
+            // Optional: redirect after popup
+            // window.location.href = "/dashboard";
+        });
+    </script>
+</body>
+</html>

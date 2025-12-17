@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Schedule Calendar</title>
+
+<style>
+/* ===========================================================
+   BODY & OVERLAY
+=========================================================== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("{{ url_for('static', filename='banner1.jpg') }}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #1e293b;
+}
+
+.page-overlay {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+
+.page-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================================================
+   HEADER & NAVIGATION
+=========================================================== */
+header {
+    background: rgba(36, 113, 186, 0.85);
+    backdrop-filter: blur(6px);
+    color: white;
+    padding: 18px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand img {
+    height: 42px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+}
+
+.brand span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    padding-bottom: 3px;
+    transition: 0.25s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    border-bottom: 2px solid white;
+}
+
+@media (max-width: 700px) {
+    .brand span { font-size: 1.2rem; }
+    .brand img { height: 34px; }
+    header { padding: 15px 25px; }
+}
+
+/* ===========================================================
+   CONTAINER (GLASS EFFECT)
+=========================================================== */
+.container {
+    width: 95%;
+    max-width: 700px;
+    margin: 60px auto;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,0.15);
+}
+
+/* ===========================================================
+   CALENDAR CONTENT
+=========================================================== */
+h2, h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1465bb;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+select {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #0d6efd;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    user-select: none;
+}
+
+th {
+    padding: 8px;
+    background: #eee;
+    font-weight: bold;
+}
+
+td {
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+td.enabled:hover { background: #1b7140; color: #fff; }
+td.selected { background: #1b7140 !important; color: #fff !important; font-weight: bold; }
+td.disabled { background: #ddd; color: #777; pointer-events: none; }
+td.today { border: 2px solid #1b7140; font-weight: bold; }
+
+#selectedInfo {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 16px;
+    color: #1b7140;
+}
+
+/* BOTTOM BUTTONS */
+.bottom-buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.bottom-buttons button {
+    padding: 10px 18px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #1b7140;
+    color: white;
+    transition: 0.2s;
+}
+
+.bottom-buttons button:hover { background: #449e46; }
+</style>
+</head>
+
+<body>
+<div class="page-overlay"></div>
+<div class="page-content">
+
+<header>
+    <div class="brand">
+        <img src="{{ url_for('static', filename='afk.png') }}" alt="AFK Logo">
+        <span>AFK Barangay Health Center</span>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li> 
+            <li><a href="program">Programs and Events</a></li>
+            <li><a href="schedule">Schedule</a></li>
+            <li><a href="register">Register</a></li>
+            <li><a href="/">Login</a></li>
+            <li><a href="about">About us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Request for Schedule</h2>
+    <h3 id="currentMonth"></h3>
+
+    <label>Reason</label>
+    <select id="reason" onchange="filterCalendar()">
+        <option value="">Select reason</option>
+        <option value="vaccination">Vaccinations / Immunization</option>
+        <option value="prenatal">Prenatal and Family Planning</option>
+        <option value="checkup">Check-up</option>
+        <option value="dental">Dental</option>
+        <option value="laboratory">Laboratory</option>
+    </select>
+
+    <table id="calendar">
+        <thead>
+            <tr>
+                <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th>
+                <th>Thu</th><th>Fri</th><th>Sat</th>
+            </tr>
+        </thead>
+        <tbody id="calendar-body"></tbody>
+    </table>
+
+    <div id="selectedInfo"></div>
+
+    <div class="bottom-buttons">
+        <button onclick="submitRequest()">Request</button>
+        <button onclick="goToProgram()">Close</button>
+    </div>
+
+    <script>
+  // Function to safely redirect to program.html via Flask route
+  function goToProgram() {
+      window.location.href = "{{ url_for('program') }}";
+  }
+</script> 
+
+</div>
+
+<script>
+/* =========================
+   CALENDAR LOGIC (UNCHANGED)
+========================= */
+const schedule = {0:"",1:"vaccination",2:"prenatal",3:"checkup",4:"dental",5:"laboratory",6:""};
+let selectedDate = null;
+const today = new Date();
+const year = today.getFullYear();
+const month = today.getMonth();
+const daysInMonth = new Date(year, month+1, 0).getDate();
+const firstDay = new Date(year, month, 1).getDay();
+
+const calendarBody = document.getElementById("calendar-body");
+const currentMonthDisplay = document.getElementById("currentMonth");
+const selectedInfo = document.getElementById("selectedInfo");
+
+const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+currentMonthDisplay.textContent = `${monthNames[month]} ${year}`;
+
+function buildCalendar(){
+    calendarBody.innerHTML="";
+    let day=1;
+    for(let i=0;i<6;i++){
+        let row=document.createElement("tr");
+        for(let j=0;j<7;j++){
+            let cell=document.createElement("td");
+            if(i===0 && j<firstDay){cell.classList.add("disabled");}
+            else if(day<=daysInMonth){
+                cell.innerHTML=day;
+                cell.dataset.day=day;
+                cell.dataset.weekday=j;
+                cell.classList.add("disabled");
+                if(day===today.getDate() && month===today.getMonth() && year===today.getFullYear()){cell.classList.add("today");}
+                cell.addEventListener("click",()=>selectDate(cell));
+                day++;
+            }else{cell.classList.add("disabled");}
+            row.appendChild(cell);
+        }
+        calendarBody.appendChild(row);
+    }
+}
+
+function filterCalendar(){
+    const selectedReason = document.getElementById("reason").value;
+    const cells = document.querySelectorAll("#calendar td");
+    selectedDate=null;
+    selectedInfo.innerHTML="";
+    cells.forEach(cell=>{
+        if(!cell.dataset.day) return;
+        const weekday=Number(cell.dataset.weekday);
+        const allowed=schedule[weekday]===selectedReason;
+        cell.classList.toggle("enabled",allowed);
+        cell.classList.toggle("disabled",!allowed);
+        cell.classList.remove("selected");
+    });
+}
+
+function selectDate(cell){
+    if(!cell.classList.contains("enabled")) return;
+    document.querySelectorAll("td").forEach(c=>c.classList.remove("selected"));
+    cell.classList.add("selected");
+    selectedDate = cell.dataset.day;
+    selectedInfo.innerHTML = `Selected Date: ${monthNames[month]} ${selectedDate}, ${year}`;
+}
+
+function submitRequest(){
+    const reason = document.getElementById("reason").value || "No reason selected";
+    alert(`REQUESTED:\nDate: ${monthNames[month]} ${selectedDate || "No date selected"}, ${year}\nReason: ${reason}`);
+    resetCalendar();
+}
+
+function resetCalendar(){
+    selectedDate=null;
+    selectedInfo.innerHTML="";
+    document.getElementById("reason").value="";
+    document.querySelectorAll("#calendar td").forEach(cell=>{
+        if(!cell.dataset.day) return;
+        cell.classList.remove("enabled","selected");
+        cell.classList.add("disabled");
+    });
+}
+
+buildCalendar();
+</script>
+
+</div> <!-- page-content -->
+</body>
+</html>

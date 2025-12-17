@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Register - AFK Barangay Health Center</title>
+
+<style>
+/* ===========================================================
+   🔵 PAGE BACKGROUND
+   =========================================================== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", Arial, sans-serif;
+    background-image: url("{{ url_for('static', filename='banner1.jpg') }}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #1e293b;
+}
+
+/* Dark overlay above bg image */
+.page-overlay {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 0;
+}
+
+.page-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 1.2s ease;
+}
+
+/* Fade-in effect */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================================================
+   🔵 HEADER
+   =========================================================== */
+header {
+    background: rgba(36, 113, 186, 0.85);
+    backdrop-filter: blur(6px);
+    color: white;
+    padding: 18px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand img {
+    height: 42px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+}
+
+.brand span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    padding-bottom: 3px;
+    transition: 0.25s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    border-bottom: 2px solid white;
+}
+
+/* ===========================================================
+   🔵 GLASS EFFECT CONTAINER
+   =========================================================== */
+.container {
+    width: 90%;
+    max-width: 700px;
+    margin: 80px auto;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,0.2);
+    animation: fadeIn 1.4s ease;
+}
+
+/* FORM STYLING */
+h2 {
+    text-align: center;
+    color: #1465bb;
+    margin-bottom: 30px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+form label {
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: block;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #aaa;
+    font-size: 14px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.photo-upload {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.photo-upload img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px dashed #1465bb;
+    padding: 3px;
+    cursor: pointer;
+    object-fit: cover;
+}
+
+/* BUTTONS */
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.buttons button {
+    flex: 1;
+    padding: 12px;
+    background-color: #1465bb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.buttons button:hover {
+    background-color: #0d4c91;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 700px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+    .container {
+        margin: 50px auto;
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="page-overlay"></div>
+<div class="page-content">
+
+<header>
+    <div class="brand">
+        <img src="{{ url_for('static', filename='afk.png') }}" alt="AFK Logo">
+        <span>AFK Barangay Health Center</span>
+    </div>
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li> 
+            <li><a href="{{ url_for('program') }}">Programs and Events</a></li>
+            <li><a href="schedule">Schedule</a></li>
+            <li><a href="register" class="active">Register</a></li>
+            <li><a href="/">Login</a></li>
+            <li><a href="about">About Us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Register</h2>
+
+    <div class="photo-upload">
+        <img id="photoPreview" src="{{ url_for('static', filename='default.png') }}" alt="Click to upload photo" />
+        <input type="file" id="photoInput" name="photo" accept="image/*" style="display: none" />
+    </div>
+
+    <form id="registerForm" action="{{ url_for('register_post') }}" method="post">
+        <div class="full-width">
+            <label>Full Name (First, Middle, Last)</label>
+            <input type="text" name="fullname" required />
+        </div>
+        <div>
+            <label>Date of Birth</label>
+            <input type="date" name="dob" required />
+        </div>
+        <div>
+            <label>Age</label>
+            <input type="text" id="age" name="age" required />
+        </div>
+        <div>
+            <label>Sex</label>
+            <select name="Gender" required>
+                <option value="" disabled selected>Select</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div>
+            <label>Civil Status</label>
+            <select name="civilstatus" required>
+                <option value="" disabled selected>Select</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+                <option value="Widowed">Widowed</option>
+            </select>
+        </div>
+        <div>
+            <label>Nationality</label>
+            <input type="text" name="nationality" required />
+        </div>
+        <div class="full-width">
+            <label>Address</label>
+            <input type="text" name="address" required />
+        </div>
+        <div>
+            <label>Contact Number</label>
+            <input type="tel" name="mobile" required />
+        </div>
+        <div>
+            <label>Email Address</label>
+            <input type="email" name="email" required />
+        </div>
+        <div>
+            <label>Emergency Contact Person</label>
+            <input type="text" name="emergency_person" required />
+        </div>
+        <div>
+            <label>Emergency Contact Number</label>
+            <input type="tel" name="emergency" required />
+        </div>
+        <div class="full-width">
+            <label>Relationship to Patient</label>
+            <input type="text" name="relationship" required />
+        </div>
+
+        <div class="buttons full-width">
+            <button type="button" onclick="goToLogin()">Register</button>
+            <button type="button" onclick="goToProgram()">Close</button>
+</div>
+
+        </div>
+<script>
+  function goToProgram() {
+      window.location.href = "{{ url_for('program') }}";
+  }
+
+  function goToLogin() {
+      window.location.href = "{{ url_for('login') }}";
+  }
+</script>
+
+
+    </form>
+</div>
+
+<script>
+const photoPreview = document.getElementById("photoPreview");
+const photoInput = document.getElementById("photoInput");
+
+photoPreview.addEventListener("click", () => photoInput.click());
+photoInput.addEventListener("change", function () {
+    const file = this.files[0];
+    if(file){
+        const reader = new FileReader();
+        reader.onload = function(e){
+            photoPreview.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+});
+</script>
+
+</div>
+</body>
+</html>

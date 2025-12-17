@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>About - AFK Barangay Health Programs</title>
+
+<style>
+/* ===========================================================
+   🔵 PAGE BACKGROUND
+   → NOTE: Change banner1.jpg to any background photo you prefer
+   =========================================================== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", Arial, sans-serif;
+
+    background-image: url("{{ url_for('static', filename='banner1.jpg') }}"); /* ← CHANGE THIS IMAGE */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #1e293b;
+}
+
+/* Dark overlay above bg image */
+.page-overlay {
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.40);
+    z-index: 0;
+}
+
+.page-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 1.2s ease;
+}
+
+/* Fade-in effect for the whole page */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================================================
+   🔵 HEADER — STAYS THE SAME, CLEANER LOOK
+   =========================================================== */
+header {
+    background: rgba(36, 113, 186, 0.85);
+    backdrop-filter: blur(6px);
+    color: white;
+    padding: 18px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+header div {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    padding-bottom: 3px;
+    transition: 0.25s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    border-bottom: 2px solid white;
+}
+
+/* BRAND (LOGO + NAME) */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand img {
+    height: 42px; /* sweet spot */
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+}
+
+.brand span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* MOBILE TWEAK */
+@media (max-width: 700px) {
+    .brand span {
+        font-size: 1.2rem;
+    }
+
+    .brand img {
+        height: 34px;
+    }
+}
+
+/* ===========================================================
+   🔵 HERO BANNER (NEW!)
+   → NOTE: You can change title and subtitle here
+   =========================================================== */
+.hero {
+    width: 100%;
+    padding: 120px 20px;
+    text-align: center;
+    color: white;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(3px);
+    animation: fadeIn 1.5s ease;
+}
+
+.hero h1 {
+    font-size: 3rem; /* ← CHANGE HERO TITLE SIZE */
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.25rem; /* ← CHANGE HERO SUBTITLE TEXT */
+    opacity: 0.9;
+}
+
+/* ===========================================================
+   🔵 GLASS EFFECT CONTENT BOX
+   =========================================================== */
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(10px);
+    padding: 45px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0,0,0,0.15);
+    animation: fadeIn 1.4s ease;
+}
+
+h1, h2 {
+    color: #0d6efd;
+    font-weight: 700;
+}
+
+h2 {
+    margin-top: 40px;
+    border-left: 5px solid #4cc9f0;
+    padding-left: 12px;
+}
+
+/* ===========================================================
+   🔵 PROGRAM GRID Section
+   =========================================================== */
+.section-title {
+    text-align: center;
+    font-size: 2.3rem;
+    color: #1465bb;
+    margin-top: 80px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 55px auto;
+    padding: 0 25px;
+}
+
+.programs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 35px;
+    margin-top: 30px;
+}
+
+.program {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(8px);
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+    animation: fadeIn 1.4s ease;
+}
+
+.program:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+}
+
+.program-icon {
+    width: 50px;
+    height: 50px;
+    fill: #2072c8;
+}
+
+.program h3 {
+    color: #2072c8;
+    margin-top: 12px;
+}
+
+.program li {
+    color: #333;
+    margin-left: 18px;
+}
+
+/* ===========================================================
+   🔵 FOOTER
+   =========================================================== */
+footer {
+    margin-top: 80px;
+    padding: 35px;
+    background: rgba(255,255,255,0.85);
+    text-align: center;
+    color: #555;
+    font-size: 1rem;
+}
+
+/* ===========================================================
+   🔵 RESPONSIVE
+   =========================================================== */
+@media (max-width: 700px) {
+
+    header {
+        padding: 15px 25px;
+    }
+
+    .hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .container {
+        padding: 30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<!-- BACKGROUND OVERLAY -->
+<div class="page-overlay"></div>
+<div class="page-content">
+
+ <header>
+    <div class="brand">
+        <img src="{{ url_for('static', filename='afk.png') }}" alt="AFK Logo">
+        <span>AFK Barangay Health Center</span>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li> 
+            <li><a href="{{ url_for('program') }}" class="active">Programs and Events</a></li>
+            <li><a href="schedule">Schedule</a></li>
+            <li><a href="register">Register</a></li>
+            <li><a href="/">Login</a></li>
+            <li><a href="about">About us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h2 class="section-title">Our Health Programs</h2>
+
+    <div class="programs">
+
+        <section class="program">
+            <svg class="program-icon" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="30" stroke="#2471ba" stroke-width="4" fill="none"/>
+                <path d="M20 32h24M32 20v24" stroke="#2471ba" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <h3>Libreng Bakuna / Immunization Program</h3>
+            <ul>
+            <li>Ginagawa lingguhan o buwanan: </li>
+            <li>Bakuna para sa bata (Penta, OPV, IPV, PCV, Measles-Rubella)</li>
+            <li>Bakuna para sa matatanda (Td, Hepa B, Covid-19)</li>
+            <li>Bakuna para sa buntis (TT/Tdap)</li>
+            <li>Bakuna laban sa flu, pneumonia (para sa senior)</li>
+            </ul>
+        </section>
+
+        <section class="program">
+            <svg class="program-icon" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="30" stroke="#2471ba" stroke-width="4" fill="none"/>
+                <path d="M20 32h24M32 20v24" stroke="#2471ba" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <h3>Nutrition Program</h3>
+        <ul>
+            <li>Operation Timbang (OPT)</li>
+            <li>taunang pagtimbang at pagsukat ng mga bata (January–March)</li>
+            <li>Vitamin A supplementation (2x a year)</li>
+            <li>Deworming (January & July)</li>
+            <li>Nutritional assessment at counseling</li>
+         </ul>
+        </section>
+
+        <section class="program">
+            <svg class="program-icon" viewBox="0 0 64 64">
+                <path d="M32 12v40M12 32h40" stroke="#2471ba" stroke-width="4"/>
+            </svg>
+            <h3>Family Planning Services</h3>
+        <ul>
+            <li>Pills</li>
+            <li>Condoms</li>
+            <li>Injectable (Depo-Provera)</li>
+            <li>IUD insertion (sa ilang health centers)</li>
+            <li>FP Week celebration (August)</li>
+        </ul>
+        </section>
+
+        <section class="program">
+            <svg class="program-icon" viewBox="0 0 64 64">
+                <circle cx="32" cy="24" r="10"/>
+                <path d="M12 52c0-12 40-12 40 0" stroke="#2471ba" stroke-width="4" fill="none"/>
+            </svg>
+            <h3>Health Education & Seminars</h3>
+        <ul>
+            <li>Ginagawa taon-taon o quarterly:</li>
+            <li>Dengue prevention</li>
+            <li>Tuberculosis awareness</li>
+            <li>HIV/AIDS awareness</li>
+            <li>Anti-rabies education</li>
+            <li>Handwashing campaign</li>
+            <li>Mental health & stress management</li>
+        </ul>
+        </section>
+
+        <section class="program">
+            <svg class="program-icon" viewBox="0 0 64 64">
+                <path d="M8 56h48v-8H8z"/>
+                <circle cx="20" cy="32" r="6"/>
+                <circle cx="44" cy="32" r="6"/>
+            </svg>
+            <h3>Medical Missions</h3>
+            <ul>
+                <li> Check-up</li>
+                <li> Tooth extraction (optional depende sa LGU)</li>
+                <li> BP monitoring</li>
+                <li> Blood sugar testing</li>
+            </ul>
+        </section>
+
+        <section class="program">
+            <svg class="program-icon" viewBox="0 0 64 64">
+                <path d="M20 12h24v8H20zM20 44h24v8H20z"/>
+            </svg>
+            <h3>Community Events</h3>
+            <ul>
+            <li> National Nutrition Month – July</li>
+            <li> Family Planning Month – August</li>
+            <li> Libreng contraceptives, FP seminars.</li>
+            <li> World AIDS Day – December 1</li>
+            <li> Free HIV testing & awareness drive.</li>
+            <li> TB Month – March</li>
+            <li> TB awareness & screening.</li>
+            <li> National Dental Health Month – February</li>
+            <li> Earthquake + Fire Drill</li>
+            </ul>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    &copy; 2025 AFK Barangay Health Center. All rights reserved.
+</footer>
+
+</div> <!-- END CONTENT WRAPPER -->
+
+</body>
+</html>
